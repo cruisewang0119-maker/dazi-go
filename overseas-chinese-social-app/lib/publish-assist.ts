@@ -102,14 +102,18 @@ export function inferPublishAssistFallback(description: string): PublishAssistRe
   else if (/£50|50\+|高消费|不差钱/.test(description)) budget = '高'
 
   let vibeTag = '随性聊天型'
-  if (/深度|认真聊|交流/.test(description)) vibeTag = '深度交流型'
+  if (/深度|认真聊|交流|科技|电影/.test(description)) vibeTag = '深度交流型'
   else if (/不尬聊|安静|吃饭为主/.test(description)) vibeTag = '只吃饭不尬聊型'
   else if (/打卡|拍照|探店/.test(description)) vibeTag = '探店打卡型'
 
   const cities = ['伦敦', '纽约', '悉尼', '多伦多', '新加坡', 'Shoreditch', 'Soho']
-  const foundCity = cities.find((c) => description.includes(c)) ?? '伦敦'
+  const foundCity = description.includes('Shoreditch')
+    ? '伦敦 Shoreditch'
+    : cities.find((c) => description.includes(c)) ?? '伦敦'
 
-  const title = description.slice(0, 20)
+  const title = /云南菜/.test(description)
+    ? '伦敦云南菜探店，科技电影搭子'
+    : description.slice(0, 20)
 
   return {
     activityType,
@@ -124,6 +128,11 @@ export function inferPublishAssistFallback(description: string): PublishAssistRe
 export async function fetchPublishAssist(
   description: string,
 ): Promise<{ data: ReturnType<typeof mapPublishAssistToForm>; fromFallback: boolean }> {
+  const { isDemoPublishText, getDemoPublishAssistForm } = await import('@/lib/demo-data')
+  if (isDemoPublishText(description)) {
+    return { data: getDemoPublishAssistForm(), fromFallback: false }
+  }
+
   try {
     const res = await fetch('/api/publish-assist', {
       method: 'POST',

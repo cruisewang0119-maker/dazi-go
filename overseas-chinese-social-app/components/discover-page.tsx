@@ -3,6 +3,7 @@
 import { Search, SlidersHorizontal, ChevronDown, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { mockActivities, type Activity } from '@/lib/activity'
+import { sortActivitiesForDemo } from '@/lib/demo-data'
 import {
   BUDGET_OPTIONS,
   CITIES,
@@ -247,15 +248,16 @@ export default function DiscoverPage({ onActivityClick, onInterested }: Discover
   const [panelFilterApplied, setPanelFilterApplied] = useState(false)
 
   const filteredActivities = useMemo(() => {
-    return mockActivities.filter((activity) => {
+    const filtered = mockActivities.filter((activity) => {
       if (selectedCategory !== '全部' && activity.category !== selectedCategory) return false
       if (!matchesSearch(activity, searchQuery)) return false
       if (panelFilterApplied && !matchesPanelFilters(activity, appliedFilters)) return false
       return true
     })
+    return sortActivitiesForDemo(filtered)
   }, [selectedCategory, searchQuery, appliedFilters, panelFilterApplied])
 
-  const displayCity = appliedFilters.city ?? '全部城市'
+  const displayCity = appliedFilters.city ?? '伦敦'
   const showResultCount =
     panelFilterApplied ||
     selectedCategory !== '全部' ||

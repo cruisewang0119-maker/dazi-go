@@ -58,7 +58,17 @@ export function buildFallbackMatchReason(
 
 export async function fetchMatchReason(
   payload: MatchReasonRequest,
+  matchedUserId?: number,
+  activity?: import('@/lib/activity').Activity | null,
 ): Promise<{ reason: string; fromFallback: boolean }> {
+  const { isDemoPublishedActivity, getDemoMatchReason } = await import('@/lib/demo-data')
+  if (isDemoPublishedActivity(activity ?? null) && matchedUserId) {
+    const demoReason = getDemoMatchReason(matchedUserId)
+    if (demoReason) {
+      return { reason: demoReason, fromFallback: false }
+    }
+  }
+
   try {
     const res = await fetch('/api/match-reason', {
       method: 'POST',

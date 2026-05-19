@@ -190,7 +190,7 @@ export default function PublishPage({ onClose, onPublishSuccess }: PublishPagePr
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="例如：想找人一起去试试新开的云南菜，喜欢聊科技或电影的优先～"
+              placeholder="想找人一起去试伦敦新开的云南菜，喜欢聊科技或电影的优先"
               className="w-full h-32 p-4 pb-12 bg-muted/50 border border-border/50 rounded-2xl text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
             />
             {canUseAi && (

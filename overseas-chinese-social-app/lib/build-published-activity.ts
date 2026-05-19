@@ -49,13 +49,20 @@ export function buildPublishedActivity(form: PublishFormData): Activity {
     ...form.selectedAtmosphere,
   ]
 
+  const isYunnanDemo = /云南菜/.test(form.description)
+  const title = isYunnanDemo
+    ? '伦敦云南菜探店，科技电影搭子'
+    : form.description
+
   return {
     id: `published-${Date.now()}`,
     user: { name: currentUserProfile.name, tag: currentUserProfile.tag },
-    title: form.description,
+    title,
     description: form.description,
-    time,
+    time: time || '本周末 晚餐时段',
     location: form.location,
+    venueName: isYunnanDemo ? 'Dian Kitchen 滇厨' : undefined,
+    address: isYunnanDemo ? '45 Redchurch St, London E2 7DJ' : undefined,
     spotsLeft: form.peopleCount,
     tasteTags,
     interestTags: [...currentUserProfile.interestTags],

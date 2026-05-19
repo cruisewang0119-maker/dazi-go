@@ -60,7 +60,13 @@ export function parseIcebreakerLines(text: string): string[] {
 export async function fetchIcebreakerTopics(
   payload: IcebreakerRequest,
   partnerName?: string,
+  activity?: Activity | null,
 ): Promise<{ topics: string[]; fromFallback: boolean }> {
+  const { isDemoPublishedActivity, DEMO_ICEBREAKER_TOPICS } = await import('@/lib/demo-data')
+  if (isDemoPublishedActivity(activity ?? null)) {
+    return { topics: [...DEMO_ICEBREAKER_TOPICS], fromFallback: false }
+  }
+
   try {
     const res = await fetch('/api/icebreaker', {
       method: 'POST',

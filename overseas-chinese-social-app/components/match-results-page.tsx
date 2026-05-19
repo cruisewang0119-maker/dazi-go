@@ -11,6 +11,11 @@ import {
   buildMatchReasonRequest,
   fetchMatchReason,
 } from '@/lib/match-reason'
+import {
+  DEMO_MATCH_INSIGHT,
+  DEMO_MATCH_REASONS,
+  isDemoPublishedActivity,
+} from '@/lib/demo-data'
 
 export interface MatchedUser {
   id: number
@@ -49,10 +54,13 @@ export default function MatchResultsPage({
   onBack,
   onStartChat,
 }: MatchResultsPageProps) {
+  const isDemo = isDemoPublishedActivity(activity)
   const [greetedUsers, setGreetedUsers] = useState<number[]>([])
-  const [matchReasons, setMatchReasons] = useState<Record<number, string>>({})
+  const [matchReasons, setMatchReasons] = useState<Record<number, string>>(() =>
+    isDemo ? { ...DEMO_MATCH_REASONS } : {},
+  )
   const [loadingReasons, setLoadingReasons] = useState<Record<number, boolean>>(() =>
-    Object.fromEntries(matchedUsers.map((u) => [u.id, true])),
+    Object.fromEntries(matchedUsers.map((u) => [u.id, !isDemo])),
   )
   const fetchKeyRef = useRef('')
 
@@ -61,13 +69,19 @@ export default function MatchResultsPage({
     if (fetchKeyRef.current === fetchKey) return
     fetchKeyRef.current = fetchKey
 
+    if (isDemoPublishedActivity(activity)) {
+      setMatchReasons({ ...DEMO_MATCH_REASONS })
+      setLoadingReasons(Object.fromEntries(matchedUsers.map((u) => [u.id, false])))
+      return
+    }
+
     setMatchReasons({})
     setLoadingReasons(Object.fromEntries(matchedUsers.map((u) => [u.id, true])))
 
     matchedUsers.forEach((user) => {
       const payload = buildMatchReasonRequest(user, activity)
 
-      fetchMatchReason(payload).then(({ reason }) => {
+      fetchMatchReason(payload, user.id, activity).then(({ reason }) => {
         setMatchReasons((prev) => ({ ...prev, [user.id]: reason }))
         setLoadingReasons((prev) => ({ ...prev, [user.id]: false }))
       })
@@ -116,9 +130,11 @@ export default function MatchResultsPage({
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-amber-800 mb-1">AI 匹配洞察</p>
-                    {firstLoadedReason && matchReasons[firstLoadedReason.id] ? (
+                    {isDemo || (firstLoadedReason && matchReasons[firstLoadedReason.id]) ? (
                       <p className="text-sm text-amber-700 leading-relaxed">
-                        {matchReasons[firstLoadedReason.id]}
+                        {isDemo
+                          ? DEMO_MATCH_INSIGHT
+                          : matchReasons[firstLoadedReason!.id]}
                       </p>
                     ) : (
                       <div className="space-y-2">

@@ -8,6 +8,11 @@ import {
   buildIcebreakerRequest,
   fetchIcebreakerTopics,
 } from '@/lib/icebreaker'
+import {
+  DEMO_CHAT_GREETING,
+  DEMO_ICEBREAKER_TOPICS,
+  isDemoPublishedActivity,
+} from '@/lib/demo-data'
 
 interface ChatUser {
   id: number
@@ -87,19 +92,30 @@ export default function ChatPage({
   const [inputValue, setInputValue] = useState('')
   const [showAiSuggestion, setShowAiSuggestion] = useState(true)
   const [showTopicPanel, setShowTopicPanel] = useState(false)
-  const [icebreakerTopics, setIcebreakerTopics] = useState<string[]>([])
-  const [topicsLoading, setTopicsLoading] = useState(true)
+  const isDemo = isDemoPublishedActivity(activity)
+  const [icebreakerTopics, setIcebreakerTopics] = useState<string[]>(() =>
+    isDemo ? [...DEMO_ICEBREAKER_TOPICS] : [],
+  )
+  const [topicsLoading, setTopicsLoading] = useState(!isDemo)
   const fetchStarted = useRef(false)
 
-  const aiGreeting = `嗨！看到你也对云南菜感兴趣～\n我是XX，在伦敦读研，平时喜欢聊AI相关的话题，\n这周六你有空一起去试试吗？`
+  const aiGreeting = isDemo
+    ? DEMO_CHAT_GREETING
+    : `嗨！看到你也对云南菜感兴趣～\n我是小林，在伦敦读研，平时喜欢聊AI相关的话题，\n这周六你有空一起去试试吗？`
 
   useEffect(() => {
     if (fetchStarted.current) return
     fetchStarted.current = true
 
+    if (isDemoPublishedActivity(activity)) {
+      setIcebreakerTopics([...DEMO_ICEBREAKER_TOPICS])
+      setTopicsLoading(false)
+      return
+    }
+
     const payload = buildIcebreakerRequest(theirInterestTags, activity)
 
-    fetchIcebreakerTopics(payload, user.name).then(({ topics }) => {
+    fetchIcebreakerTopics(payload, user.name, activity).then(({ topics }) => {
       setIcebreakerTopics(topics)
       setTopicsLoading(false)
     })
