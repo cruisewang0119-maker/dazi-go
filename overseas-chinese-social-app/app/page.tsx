@@ -97,12 +97,60 @@ export default function Home() {
     }
   }
 
+  const renderOverlay = () => {
+    switch (overlay) {
+      case 'activity-detail':
+        if (!selectedActivity) return null
+        return (
+          <ActivityDetailPage
+            activity={selectedActivity}
+            onBack={() => {
+              setOverlay(null)
+              setSelectedActivity(null)
+            }}
+            onInterested={() => handleInterested(selectedActivity)}
+          />
+        )
+      case 'match-results':
+        return (
+          <MatchResultsPage
+            activity={selectedActivity}
+            onBack={handleMatchBack}
+            onStartChat={handleStartChat}
+          />
+        )
+      case 'publish':
+        return (
+          <PublishPage
+            onClose={() => setOverlay(null)}
+            onPublishSuccess={(activity) => {
+              setSelectedActivity(activity)
+              openMatchResults('publish')
+            }}
+          />
+        )
+      case 'chat':
+        if (!chatUser) return null
+        return (
+          <ChatPage
+            user={chatUser}
+            activityInfo={getActivityInfo()}
+            activity={selectedActivity}
+            theirInterestTags={getInterestTagsForMatchedUser(chatUser)}
+            onBack={handleChatBack}
+          />
+        )
+      default:
+        return null
+    }
+  }
+
   const showHeader = overlay === null
 
   return (
-    <div className="min-h-screen bg-background flex flex-col max-w-md mx-auto lg:max-w-lg xl:max-w-xl relative shadow-2xl lg:my-4 lg:rounded-3xl lg:overflow-hidden lg:border lg:border-border/50">
+    <div className="flex h-dvh max-h-dvh flex-col max-w-md mx-auto w-full lg:max-w-lg xl:max-w-xl relative shadow-2xl lg:my-4 lg:rounded-3xl lg:overflow-hidden lg:border lg:border-border/50 bg-background">
       {showHeader && (
-        <header className="px-4 pt-4 pb-2 bg-background">
+        <header className="shrink-0 px-4 pt-4 pb-2 bg-background z-10">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-sm shadow-primary/30">
               <span className="text-primary-foreground font-bold text-sm">搭</span>
@@ -114,56 +162,17 @@ export default function Home() {
         </header>
       )}
 
-      <main className="flex-1 overflow-hidden relative">
-        {overlay === null && (
-          <PageFade pageKey={activeTab}>{renderTabContent()}</PageFade>
-        )}
-
-        {overlay === 'activity-detail' && selectedActivity && (
-          <PageFade pageKey="activity-detail">
-            <ActivityDetailPage
-              activity={selectedActivity}
-              onBack={() => {
-                setOverlay(null)
-                setSelectedActivity(null)
-              }}
-              onInterested={() => handleInterested(selectedActivity)}
-            />
+      <main className="relative flex-1 min-h-0 overflow-hidden">
+        {overlay === null ? (
+          <PageFade pageKey={activeTab} className="h-full min-h-0">
+            {renderTabContent()}
           </PageFade>
-        )}
-
-        {overlay === 'match-results' && (
-          <PageFade pageKey="match-results">
-            <MatchResultsPage
-              activity={selectedActivity}
-              onBack={handleMatchBack}
-              onStartChat={handleStartChat}
-            />
-          </PageFade>
-        )}
-
-        {overlay === 'publish' && (
-          <PageFade pageKey="publish">
-            <PublishPage
-              onClose={() => setOverlay(null)}
-              onPublishSuccess={(activity) => {
-                setSelectedActivity(activity)
-                openMatchResults('publish')
-              }}
-            />
-          </PageFade>
-        )}
-
-        {overlay === 'chat' && chatUser && (
-          <PageFade pageKey={`chat-${chatUser.id}`}>
-            <ChatPage
-              user={chatUser}
-              activityInfo={getActivityInfo()}
-              activity={selectedActivity}
-              theirInterestTags={getInterestTagsForMatchedUser(chatUser)}
-              onBack={handleChatBack}
-            />
-          </PageFade>
+        ) : (
+          <div className="absolute inset-0 z-40 flex flex-col bg-background overflow-hidden">
+            <PageFade pageKey={overlay} className="h-full min-h-0 flex flex-col">
+              {renderOverlay()}
+            </PageFade>
+          </div>
         )}
       </main>
 

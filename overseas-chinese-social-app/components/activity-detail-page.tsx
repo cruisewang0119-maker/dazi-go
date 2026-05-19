@@ -49,7 +49,7 @@ export default function ActivityDetailPage({
   const categoryColor = categoryColors[activity.category] || 'bg-slate-400'
 
   return (
-    <div className="fixed inset-0 bg-background z-50 flex flex-col">
+    <div className="h-full w-full min-h-0 bg-background flex flex-col">
       <header className="px-4 py-3 border-b border-border/50 bg-background">
         <div className="flex items-center gap-3">
           <button
@@ -62,7 +62,7 @@ export default function ActivityDetailPage({
         </div>
       </header>
 
-      <div className="flex-1 overflow-y-auto pb-28">
+      <div className="flex-1 min-h-0 overflow-y-auto">
         <div className={`h-1 ${categoryColor}`} />
 
         <div className="p-4">
@@ -143,8 +143,9 @@ export default function ActivityDetailPage({
         </div>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-background border-t border-border/50 max-w-md mx-auto lg:max-w-lg xl:max-w-xl">
+      <div className="shrink-0 p-4 bg-background border-t border-border/50">
         <button
+          type="button"
           onClick={onInterested}
           className="w-full py-4 bg-gradient-to-r from-primary to-primary/90 text-primary-foreground font-semibold text-base rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/50 active:scale-[0.98] transition-all"
         >

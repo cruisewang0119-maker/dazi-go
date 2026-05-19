@@ -150,7 +150,7 @@ export default function ChatPage({
   }
 
   return (
-    <div className="fixed inset-0 bg-background z-50 flex flex-col">
+    <div className="h-full w-full min-h-0 bg-background flex flex-col">
       <header className="px-4 py-3 border-b border-border/50 bg-background">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">

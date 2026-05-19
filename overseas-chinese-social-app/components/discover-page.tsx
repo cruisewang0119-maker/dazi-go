@@ -161,16 +161,17 @@ function ActivityCard({
   const categoryColor = categoryColors[activity.category] || 'bg-slate-400'
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={() => onActivityClick(activity)}
-      onKeyDown={(e) => e.key === 'Enter' && onActivityClick(activity)}
-      className="bg-card rounded-2xl shadow-sm border border-border/50 transition-all hover:shadow-md overflow-hidden flex cursor-pointer active:scale-[0.99]"
-    >
+    <article className="bg-card rounded-2xl shadow-sm border border-border/50 transition-all hover:shadow-md overflow-hidden flex">
       <div className={`w-1 ${categoryColor} flex-shrink-0`} />
 
-      <div className="flex-1 p-4">
+      <div className="flex-1 flex flex-col min-w-0">
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => onActivityClick(activity)}
+          onKeyDown={(e) => e.key === 'Enter' && onActivityClick(activity)}
+          className="p-4 pb-2 cursor-pointer active:opacity-95"
+        >
         <div className="flex items-center gap-3 mb-3">
           <LetterAvatar name={activity.user.name} size="md" />
           <div className="flex-1">
@@ -208,7 +209,6 @@ function ActivityCard({
           ))}
         </div>
 
-        <div className="flex items-center justify-between">
           <div className="flex flex-wrap gap-1.5">
             {activity.interestTags.map((tag, i) => (
               <span
@@ -219,13 +219,16 @@ function ActivityCard({
               </span>
             ))}
           </div>
+        </div>
+
+        <div className="px-4 pb-4 flex justify-end">
           <button
-            onClick={(e) => {
-              e.stopPropagation()
+            type="button"
+            onClick={() => {
               setInterested(true)
               onInterested(activity)
             }}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 flex-shrink-0 ${
+            className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
               interested
                 ? 'bg-primary text-primary-foreground scale-105'
                 : 'bg-secondary text-secondary-foreground hover:bg-primary/10 hover:text-primary'
@@ -235,7 +238,7 @@ function ActivityCard({
           </button>
         </div>
       </div>
-    </div>
+    </article>
   )
 }
 

@@ -24,12 +24,13 @@ export default function BottomNav({ activeTab, onTabChange, onPublish }: BottomN
     return (
       <button
         key={id}
+        type="button"
         onClick={() => onTabChange(id)}
         className="flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-xl transition-all duration-300 relative group"
       >
         {/* Active background indicator */}
         <div 
-          className={`absolute inset-0 bg-primary/10 rounded-xl transition-all duration-300 ${
+          className={`pointer-events-none absolute inset-0 bg-primary/10 rounded-xl transition-all duration-300 ${
             isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
           }`}
         />
@@ -65,7 +66,7 @@ export default function BottomNav({ activeTab, onTabChange, onPublish }: BottomN
   }
 
   return (
-    <nav className="bg-card border-t border-border/50 px-2 pb-safe relative">
+    <nav className="relative z-30 shrink-0 bg-card border-t border-border/50 px-2 pb-safe">
       <div className="flex items-center justify-around h-16">
         {/* Left tabs */}
         {leftTabs.map(renderTab)}
@@ -73,8 +74,9 @@ export default function BottomNav({ activeTab, onTabChange, onPublish }: BottomN
         {/* Center publish button */}
         <div className="relative -mt-6">
           <button
+            type="button"
             onClick={onPublish}
-            className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg shadow-primary/40 flex items-center justify-center hover:shadow-primary/60 hover:scale-105 active:scale-95 transition-all duration-300 group"
+            className="relative z-10 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg shadow-primary/40 flex items-center justify-center hover:shadow-primary/60 hover:scale-105 active:scale-95 transition-all duration-300 group"
           >
             <Plus 
               className="w-7 h-7 transition-transform duration-300 group-hover:rotate-90" 
@@ -82,7 +84,7 @@ export default function BottomNav({ activeTab, onTabChange, onPublish }: BottomN
             />
           </button>
           {/* Glow effect */}
-          <div className="absolute inset-0 rounded-full bg-primary/30 blur-md -z-10 animate-pulse" />
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-primary/30 blur-md -z-10 animate-pulse" />
         </div>
         
         {/* Right tabs */}

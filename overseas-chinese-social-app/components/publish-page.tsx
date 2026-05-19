@@ -165,7 +165,7 @@ export default function PublishPage({ onClose, onPublishSuccess }: PublishPagePr
     highlights.has(field) ? 'ai-fill-highlight p-1 -m-1' : ''
 
   return (
-    <div className="fixed inset-0 bg-background z-50 flex flex-col max-w-md mx-auto lg:max-w-lg xl:max-w-xl">
+    <div className="h-full w-full min-h-0 bg-background flex flex-col">
       <header className="flex items-center justify-between px-4 py-3 border-b border-border/50">
         <button
           onClick={onClose}
@@ -177,7 +177,7 @@ export default function PublishPage({ onClose, onPublishSuccess }: PublishPagePr
         <div className="w-10" />
       </header>
 
-      <div className="flex-1 overflow-y-auto pb-24">
+      <div className="flex-1 min-h-0 overflow-y-auto">
         <section className="p-4">
           <div className="flex items-center gap-2 mb-3">
             <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground text-sm font-semibold flex items-center justify-center">
@@ -409,8 +409,9 @@ export default function PublishPage({ onClose, onPublishSuccess }: PublishPagePr
         </section>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-background border-t border-border/50 max-w-md mx-auto lg:max-w-lg xl:max-w-xl">
+      <div className="shrink-0 p-4 bg-background border-t border-border/50">
         <button
+          type="button"
           onClick={handlePublish}
           className="w-full py-4 bg-gradient-to-r from-primary to-primary/90 text-primary-foreground font-semibold text-base rounded-2xl shadow-lg shadow-primary/30 hover:shadow-primary/50 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={!description || !selectedType || !selectedDate || !location}

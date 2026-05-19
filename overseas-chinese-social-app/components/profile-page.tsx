@@ -228,7 +228,7 @@ export default function ProfilePage() {
 
         {/* Taste Radar Chart */}
         <div className="bg-card rounded-2xl p-5 border border-border/50 mb-4 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-accent/5" />
           
           <div className="relative">
             <div className="flex items-center justify-between mb-2">
